@@ -845,7 +845,7 @@
     <nav class="card subject-nav-card" aria-label="資工導論章節導覽">
       <div class="nav-top-row">
         <div class="brand-left">
-          <a id="btn-back-lobby" href="https://pangolin228922.github.io/rescue-finals-hub/" class="lobby-back-btn">← 返回大廳</a>
+          <a id="btn-back-lobby" data-lobby-link href="https://pangolin228922.github.io/rescue-finals-hub/" class="lobby-back-btn">← 返回大廳</a>
           <div class="subject-brand">
             <span>搶救期末考</span>
             <span class="sub-tag">資訊工程導論（Ch06 + Ch07 全 80 題）</span>
@@ -880,7 +880,10 @@
     <section id="view-map" class="card map-card">
       <div class="map-stats-bar">
         <span id="map-progress-text">已解鎖第 1 關｜通關 0 題</span>
-        <span id="map-stars-text">本章星數：★ 0</span>
+        <div style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="map-stars-text">本章星數：★ 0</span>
+          <a data-lobby-link href="https://pangolin228922.github.io/rescue-finals-hub/" class="lobby-back-btn">← 返回大廳</a>
+        </div>
       </div>
       <div id="level-grid" class="level-grid"></div>
     </section>
@@ -929,9 +932,12 @@
     <!-- ==================== 區塊 3：自由模式（專業術語字典＋互動工具） ==================== -->
     <section id="view-free" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
       <div class="card" style="padding:14px 18px;display:flex;flex-direction:column;gap:12px;">
-        <div class="free-subtabs">
-          <button type="button" id="btn-free-glossary" class="subtab-btn active">必考專業術語英中字典（87 詞）</button>
-          <button type="button" id="btn-free-tools" class="subtab-btn">Row-major 計算機＆核心對照總表</button>
+        <div class="free-subtabs" style="align-items:center;justify-content:space-between;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btn-free-glossary" class="subtab-btn active">必考專業術語英中字典（87 詞）</button>
+            <button type="button" id="btn-free-tools" class="subtab-btn">Row-major 計算機＆核心對照總表</button>
+          </div>
+          <a data-lobby-link href="https://pangolin228922.github.io/rescue-finals-hub/" class="lobby-back-btn">← 返回大廳</a>
         </div>
 
         <div id="glossary-controls" style="display:flex;flex-direction:column;gap:10px;">
