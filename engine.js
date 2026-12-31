@@ -750,9 +750,11 @@
   }
 
   function init() {
-    const backLobby = document.getElementById('btn-back-lobby');
-    if (backLobby && window.location.protocol === 'file:') {
-      backLobby.href = '../../搶救期末考大廳/index.html';
+    const isLocal = window.location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+    if (isLocal) {
+      document.querySelectorAll('[data-lobby-link]').forEach(a => {
+        a.href = '../../搶救期末考大廳/index.html';
+      });
     }
 
     document.getElementById('btn-mode-campaign')?.addEventListener('click', () => {
