@@ -1,8 +1,9 @@
 // =========================================================================
 // 搶救期末考｜資訊工程導論 (IIE) 必考英文專業術語總表與章節設定
-// 涵蓋範圍：
-//   - Ch06 Programming Languages (6.1, 6.2, 6.3, 6.5；不含劃掉的 6.4/6.6/6.7)
-//   - Ch07 Software Engineering (7.1 ~ 7.9 全部內容)
+// 涵蓋範圍（期末考 module_3 ~ module_5 all）：
+//   - Module 3：Ch06 Programming Languages (6.1, 6.2, 6.3, 6.5)
+//   - Module 4：Ch07 Software Engineering (7.1 ~ 7.9 全部內容)
+//   - Module 5：Ch08 Data Abstractions (8.1, 8.2, 8.3, 8.5, 8.6 全部內容)
 // =========================================================================
 (function (global) {
   'use strict';
@@ -55,6 +56,22 @@
       shortTitle: 'Ch7.6-9 測試與智財',
       storageKey: 'iie_prog_se_qa_v1',
       desc: 'Glass-box（Pareto / Basis Path Testing）、Black-box（BVA / Alpha / Beta）、三類 Documentation、Ergonomics/Cognetics/GOMS 與 Copyright/License/Patents。'
+    },
+    {
+      id: 'da_basic',
+      code: 'Ch8.1–8.2',
+      title: 'Data Structures 基本結構與資料相關概念',
+      shortTitle: 'Ch8.1-2 資料結構',
+      storageKey: 'iie_prog_da_basic_v1',
+      desc: 'Data Structure vs Algorithm、Array/Aggregate/List/Stack (LIFO)/Queue (FIFO)/Tree 術語（含 P.15 練習題）、Abstraction、Static vs Dynamic 與 Pointer。'
+    },
+    {
+      id: 'da_impl',
+      code: 'Ch8.3 & 8.5–8.6',
+      title: '資料結構實作、二元樹走訪與 ADT / OOP',
+      shortTitle: 'Ch8.3/5/6 實作與ADT',
+      storageKey: 'iie_prog_da_impl_v1',
+      desc: 'Row/Column-major 位址多項式、Linked List Python 追蹤、Circular Queue、Binary Tree 陣列/鏈結＆四種走訪 O(n)、ADT/struct 與 Java StackOfIntegers。'
     }
   ];
 
@@ -157,7 +174,37 @@
     { ch: 'se_qa', page: 'Ch07 P.61', en: 'GOMS (Goals, Operators, Methods, Selection rules)', zh: 'GOMS 人機互動分析模型', note: '分析使用者為達成 Goal 選擇 Method 與執行 Operators 步驟的模型。' },
     { ch: 'se_qa', page: 'Ch07 P.62', en: 'Copyright', zh: '著作權', note: '保護規格文件、原始碼與成品等「表達」，公開後仍保留權利（不須公開才取得）。' },
     { ch: 'se_qa', page: 'Ch07 P.63', en: 'Software License', zh: '軟體授權書', note: '授予使用者特定合法使用權限，不必然移轉智慧財產權。' },
-    { ch: 'se_qa', page: 'Ch07 P.63', en: 'Patents', zh: '專利', note: '保護發明本身，強調新穎、可用與非顯而易見（novel, useful, non-obvious），申請較耗時且費用高。' }
+    { ch: 'se_qa', page: 'Ch07 P.63', en: 'Patents', zh: '專利', note: '保護發明本身，強調新穎、可用與非顯而易見（novel, useful, non-obvious），申請較耗時且費用高。' },
+
+    // Ch8.1 - 8.2 (Module 5: Data Abstractions)
+    { ch: 'da_basic', page: 'Ch08 P.3-4', en: 'Data Structure vs. Algorithm', zh: '資料結構 vs. 演算法', note: 'Data Structure 定義資料如何儲存與管理（Arrays/Stacks/Queues/Trees）；Algorithm 定義處理資料的步驟（Sorting/Searching）。' },
+    { ch: 'da_basic', page: 'Ch08 P.6', en: 'Dimension & Index', zh: '維度與索引', note: 'Array 中所有元素型別相同；Dimension 指維度（2D 含列與欄），Index 指明元素位置。' },
+    { ch: 'da_basic', page: 'Ch08 P.7', en: 'Aggregate Type & Field', zh: '聚合型別與欄位', note: '可包含不同資料型別的資料塊，每個資料項稱為 field，通常以欄位名稱存取（如 C struct、Python dict）。' },
+    { ch: 'da_basic', page: 'Ch08 P.8', en: 'List (Head / Tail)', zh: '串列（頭部 / 尾部）', note: '一群依序排列的資料項，起始位置為 head、終端位置為 tail（如播放清單）。' },
+    { ch: 'da_basic', page: 'Ch08 P.9', en: 'Stack & LIFO (Last-In, First-Out)', zh: '堆疊與後進先出', note: '新增（Push）與刪除（Pop）皆在頂端（Top）進行，基底為 Bottom/Base；例：Function Call Stack。' },
+    { ch: 'da_basic', page: 'Ch08 P.10', en: 'Queue & FIFO (First-In, First-Out)', zh: '佇列與先進先出', note: '從頭部（head）刪除、從尾部（tail）加入的串列；例：Cinema Window Ticket Selling。' },
+    { ch: 'da_basic', page: 'Ch08 P.12', en: 'Tree, Node, Root & Leaf (Terminal Node)', zh: '樹、節點、根節點與葉節點', note: '具有階層結構的一群資料項；Root 無父節點，Leaf / Terminal Node 無子節點。' },
+    { ch: 'da_basic', page: 'Ch08 P.13', en: 'Parent, Child, Ancestor, Descendant & Siblings', zh: '父、子、祖先、後代與兄弟節點', note: '直接上層為 Parent、直接下層為 Child；共享同一父節點的不同節點稱為 Siblings。' },
+    { ch: 'da_basic', page: 'Ch08 P.14', en: 'Binary Tree', zh: '二元樹', note: '每個節點最多只有兩個子輩（Branch Degree ≤ 2）的樹。' },
+    { ch: 'da_basic', page: 'Ch08 P.14', en: 'Subtree & Forest', zh: '子樹與樹林', note: 'Subtree 為某節點及其後代；Forest 為移除根節點及其連線後剩下的子樹集合。' },
+    { ch: 'da_basic', page: 'Ch08 P.14', en: 'Degree, Level & Height (Depth)', zh: '分支度、階度與高度（深度）', note: 'Degree＝直接子節點數；根為 Level 1；Height/Depth＝從根到最遠葉節點的最大階度。' },
+    { ch: 'da_basic', page: 'Ch08 P.18, 21', en: 'Abstraction', zh: '抽象化', note: '將資料在記憶體中的實際儲存狀況對使用者隱藏，讓使用者專注於使用層。' },
+    { ch: 'da_basic', page: 'Ch08 P.18, 21', en: 'Static vs. Dynamic Structure', zh: '靜態 vs. 動態資料結構', note: '核心差異為資料群大小是否隨時間改變：傳統固定長度 Array 屬 Static，Linked List 屬 Dynamic。' },
+    { ch: 'da_basic', page: 'Ch08 P.18-19, 21', en: 'Pointer', zh: '指標', note: '儲存資料所在記憶體位址的「地址標籤」（圖 8.4 用指標依作者串連小說）；Python 使用物件參照。' },
+
+    // Ch8.3 & 8.5 - 8.6 (Implementation, Traversal, ADT, OOP)
+    { ch: 'da_impl', page: 'Ch08 P.24', en: 'Address Polynomial', zh: '位址多項式', note: '連續固定寬度陣列直接定位元素的位址公式（分為 Row-major 與 Column-major）。' },
+    { ch: 'da_impl', page: 'Ch08 P.24-26', en: 'Row-major vs. Column-major (1-based)', zh: '列優先 vs. 欄優先', note: 'Row-major: x + d*[C*(i-1)+(j-1)]；Column-major: x + d*[R*(j-1)+(i-1)]。' },
+    { ch: 'da_impl', page: 'Ch08 P.29-33', en: 'Contiguous List vs. Linked List', zh: '連續串列 vs. 鏈結串列', note: 'Contiguous list 以陣列連續儲存；Linked list 以 pointer 串連節點，含 Head pointer 與 null 結尾。' },
+    { ch: 'da_impl', page: 'Ch08 P.34, 37', en: 'Circular Queue', zh: '環形佇列', note: '固定容量連續區塊中最後一格接回第一格，可重用已釋放空間，但仍須檢查是否已滿。' },
+    { ch: 'da_impl', page: 'Ch08 P.38-42', en: 'Binary Tree Storage (Linked vs. Array)', zh: '二元樹鏈結儲存 vs. 陣列儲存', note: '鏈結節點＝資料＋左/右子指標；1-based 陣列 A[1] 為根、A[2i]/A[2i+1] 為左右子，稀疏不平衡樹會浪費大量空間。' },
+    { ch: 'da_impl', page: 'Ch08 P.48-49', en: 'Preorder Traversal (DFS)', zh: '前序走訪', note: '走訪順序 Root → Left → Right，屬深度優先搜尋（DFS），時間複雜度 O(n)。' },
+    { ch: 'da_impl', page: 'Ch08 P.48-49', en: 'Inorder Traversal (DFS)', zh: '中序走訪', note: '走訪順序 Left → Root → Right，屬深度優先搜尋（DFS），時間複雜度 O(n)。' },
+    { ch: 'da_impl', page: 'Ch08 P.48-49', en: 'Postorder Traversal (DFS)', zh: '後序走訪', note: '走訪順序 Left → Right → Root，屬深度優先搜尋（DFS），時間複雜度 O(n)。' },
+    { ch: 'da_impl', page: 'Ch08 P.48-49', en: 'Level-order Traversal (BFS)', zh: '層序走訪', note: '由上而下、逐層由左而右走訪，屬廣度優先搜尋（BFS），時間複雜度 O(n)。' },
+    { ch: 'da_impl', page: 'Ch08 P.47-49', en: 'User-defined Data Type (struct)', zh: '使用者自訂資料型別', note: '除了基本型別（integer, float, character, Boolean），程式設計師可用 struct 或 class 自訂型別。' },
+    { ch: 'da_impl', page: 'Ch08 P.50-52', en: 'Abstract Data Type (ADT)', zh: '抽象資料型別', note: 'ADT = 抽象值 + 操作 + 行為規則，不限定底層實作；Java 中常用 interface 宣告操作契約。' },
+    { ch: 'da_impl', page: 'Ch08 P.53-57', en: 'Class, Object, Constructor, Encapsulation & Inheritance', zh: '類別、物件、建構子、封裝與繼承', note: 'Class 是模板（實作 ADT）、Object 是實例；Constructor 初始化物件；Encapsulation 封裝資料與方法（如 Java StackOfIntegers）。' }
   ];
 
   global.IieConfig = {

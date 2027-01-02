@@ -16,6 +16,8 @@
     se_mod: 'iie_prog_se_mod_v1',
     se_uml: 'iie_prog_se_uml_v1',
     se_qa: 'iie_prog_se_qa_v1',
+    da_basic: 'iie_prog_da_basic_v1',
+    da_impl: 'iie_prog_da_impl_v1',
     mock: 'iie_mock_training_v1',
     lastUid: 'rescue_finals_iie_last_uid'
   };
@@ -26,7 +28,9 @@
     { key: 'se_sdlc', name: 'Ch7.1–7.3 SDLC 與方法論' },
     { key: 'se_mod', name: 'Ch7.4 Coupling 與 Cohesion' },
     { key: 'se_uml', name: 'Ch7.5 UML 與設計模式' },
-    { key: 'se_qa', name: 'Ch7.6–7.9 QA、HCI 與智財' }
+    { key: 'se_qa', name: 'Ch7.6–7.9 QA、HCI 與智財' },
+    { key: 'da_basic', name: 'Ch8.1–8.2 資料結構與概念' },
+    { key: 'da_impl', name: 'Ch8.3 & 8.5–8.6 實作與 ADT' }
   ];
 
   let sb = null;
@@ -318,7 +322,7 @@
     const subNote = document.getElementById('auth-sub-note');
     if (subNote) {
       subNote.textContent = authTab === 'signup'
-        ? '註冊後可跨裝置自動保存資工導論六大主題與模擬訓練進度，並與全科帳號互通。'
+        ? '註冊後可跨裝置自動保存資工導論八大主題（Ch06–08）與模擬訓練進度，並與全科帳號互通。'
         : '登入後將自動同步各裝置保存的學習紀錄（可直接沿用搶救期末考大廳帳號）。';
     }
     setAuthMessage('');
